@@ -5,14 +5,6 @@
   "guildId": "561721456405381123",
   "schedule": {
     "eventDate": "06-24",
-    "startDate": "06-10",
-    "endDate": "06-30",
-    "durationWeeks": 3,
-    "phases": {
-      "preEventWeek": "06-10 a 06-16 (1 semana antes)",
-      "eventWeek": "06-17 a 06-23 (Semana de São João)",
-      "postEventWeek": "06-24 a 06-30 (1 semana depois)"
-    },
     "fallbackTheme": "base-onu"
   },
   "server": {

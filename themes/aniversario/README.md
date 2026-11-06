@@ -1,29 +1,29 @@
-# 🎂 Tema: Aniversário do Servidor (`aniversario`)
+# 🎂 Theme: Server Anniversary (`aniversario`)
 
-Tema especial da **Gala de Aniversário da ONU (31 de Março — fundado em 31/03/2019)**. Utiliza molduras reais duplas (`👑 ═══ ... ═══ 👑`), separadores de coluna dupla (`║`) e paleta de ouro real, azul ONU de gala e rubi festivo.
+Special **ONU Anniversary Gala (March 31 — founded on 2019-03-31)** theme. Uses royal double frames (`👑 ═══ ... ═══ 👑`), double-column separators (`║`) and a royal gold, gala ONU blue and festive ruby palette.
 
-- **Arquivo de Automação**: [`theme.json`](./theme.json)
-- **Logo Oficial de Aniversário**: [`./assets/icon.png`](./assets/icon.png)
-- **Ciclo de Duração (3 Semanas)**: `17/03` a `06/04` (1 semana antes + semana do aniversário `31/03` + 1 semana depois → retorna ao normal ou transiciona para a Páscoa).
+- **Automation File**: [`theme.json`](./theme.json)
+- **Official Anniversary Logo**: [`./assets/icon.png`](./assets/icon.png)
+- **Event Window**: Mar 31 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
 
 <p align="left">
-  <img src="./assets/icon.png" width="180" alt="Logo Aniversário ONU" />
+  <img src="./assets/icon.png" width="180" alt="ONU Anniversary logo" />
 </p>
 
 ---
 
-## 🏛️ Identidade do Servidor
+## 🏛️ Server Identity
 
-| Propriedade | Base ONU | Tema Aniversário |
+| Property | Base ONU | Anniversary Theme |
 | :--- | :--- | :--- |
-| **Nome do Servidor** | `Organização das Nações Unidas` | `Organização das Nações em Gala 🎂` |
-| **Moldura de Categoria** | `▬▬▬▬▬▬  Nome  ▬▬▬▬▬▬` | `👑 ═══ Nome ═══ 👑` |
-| **Separador de Canal** | `│` | `║` |
-| **Separador de Cargos** | `-----------------` | `═══ 🎂 ═══` |
+| **Server Name** | `Organização das Nações Unidas` | `Organização das Nações em Gala 🎂` |
+| **Category Frame** | `▬▬▬▬▬▬  Name  ▬▬▬▬▬▬` | `👑 ═══ Name ═══ 👑` |
+| **Channel Separator** | `│` | `║` |
+| **Role Separator** | `-----------------` | `═══ 🎂 ═══` |
 
 ---
 
-## 📂 Estrutura de Categorias e Canais
+## 📂 Category & Channel Structure
 
 ```text
 Organização das Nações em Gala 🎂
@@ -48,12 +48,12 @@ Organização das Nações em Gala 🎂
 
 ---
 
-## 🛡️ Hierarquia Principal de Cargos (Paleta de Gala)
+## 🛡️ Main Role Hierarchy (Gala Palette)
 
-| Escalão | Role ID | Nome Original | Nome no Aniversário | Cor Hex | Estilo da Cor |
+| Tier | Role ID | Original Name | Anniversary Name | Hex Color | Color Style |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Tier 1** | `794044179029819392` | `Secretariado` | `👑 Fundadores Supremos` | `#FFD700` | 🟡 Ouro Real |
-| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `🎂 Guardiões da Coroa` | `#3B82F6` | 🔵 Azul Gala ONU |
-| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🥂 Embaixadores de Gala` | `#F43F5E` | 🔴 Rubi Festivo |
-| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🎈 Convidados da Assembleia` | `#38BDF8` | 🩵 Azul Celeste ONU |
-| **Separadores (x4)** | `900181759507968031` etc. | `-----------------` | `═══ 🎂 ═══` | `None` | Bolos divisores |
+| **Tier 1** | `794044179029819392` | `Secretariado` | `👑 Fundadores Supremos` | `#FFD700` | 🟡 Royal gold |
+| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `🎂 Guardiões da Coroa` | `#3B82F6` | 🔵 ONU gala blue |
+| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🥂 Embaixadores de Gala` | `#F43F5E` | 🔴 Festive ruby |
+| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🎈 Convidados da Assembleia` | `#38BDF8` | 🩵 ONU sky blue |
+| **Separators (x4)** | `900181759507968031` etc. | `-----------------` | `═══ 🎂 ═══` | `None` | Cake dividers |

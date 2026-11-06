@@ -2,15 +2,8 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
 
 interface ThemeSchedule {
+  // "MM-DD" for fixed dates, or "easter" for Easter Sunday (moves every year).
   eventDate: string;
-  startDate: string;
-  endDate: string;
-  durationWeeks: number;
-  phases: {
-    preEventWeek: string;
-    eventWeek: string;
-    postEventWeek: string;
-  };
   fallbackTheme: string;
 }
 
@@ -63,18 +56,117 @@ function hexToInt(hex: string | null | undefined): number {
   return parseInt(hex.replace("#", ""), 16);
 }
 
-function formatMmDd(date: Date): string {
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${m}-${d}`;
+// ---------------------------------------------------------------------------
+// Event window (weeks always run Monday → Sunday):
+//   warm-up    : the Mon–Sun week before the event week
+//   event week : the Mon–Sun week that contains the event date
+//   after      : 4 days (Mon–Thu) after the event week
+//   then       : back to base-onu on Friday
+// ---------------------------------------------------------------------------
+const AFTER_DAYS = 4;
+
+type Phase = "warmup" | "event" | "after";
+const PHASE_PRIORITY: Record<Phase, number> = { event: 3, after: 2, warmup: 1 };
+const PHASE_LABEL: Record<Phase, string> = {
+  warmup: "Aquecimento",
+  event: "Semana do evento",
+  after: "Pós-evento",
+};
+
+interface EventWindow {
+  eventDate: Date;
+  warmupStart: Date;
+  eventWeekStart: Date;
+  eventWeekEnd: Date;
+  afterEnd: Date;
+  returnDate: Date;
 }
 
-function isMmDdInWindow(mmdd: string, startMmDd: string, endMmDd: string): boolean {
-  if (startMmDd <= endMmDd) {
-    return mmdd >= startMmDd && mmdd <= endMmDd;
+function addDays(date: Date, days: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function formatDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatShort(date: Date): string {
+  const weekday = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][date.getDay()];
+  const d = String(date.getDate()).padStart(2, "0");
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  return `${weekday} ${d}/${m}`;
+}
+
+// Anonymous Gregorian algorithm (Meeus/Jones/Butcher).
+function easterSunday(year: number): Date {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+function eventDateFor(schedule: ThemeSchedule, year: number): Date {
+  if (schedule.eventDate === "easter") return easterSunday(year);
+  const [m, d] = schedule.eventDate.split("-").map(Number);
+  return new Date(year, m - 1, d);
+}
+
+function windowFor(eventDate: Date): EventWindow {
+  const daysSinceMonday = (eventDate.getDay() + 6) % 7;
+  const eventWeekStart = addDays(eventDate, -daysSinceMonday);
+  const eventWeekEnd = addDays(eventWeekStart, 6);
+  const afterEnd = addDays(eventWeekEnd, AFTER_DAYS);
+  return {
+    eventDate,
+    warmupStart: addDays(eventWeekStart, -7),
+    eventWeekStart,
+    eventWeekEnd,
+    afterEnd,
+    returnDate: addDays(afterEnd, 1),
+  };
+}
+
+function phaseOn(day: Date, w: EventWindow): Phase | null {
+  if (day < w.warmupStart || day > w.afterEnd) return null;
+  if (day < w.eventWeekStart) return "warmup";
+  if (day <= w.eventWeekEnd) return "event";
+  return "after";
+}
+
+// Next occurrence of the theme's window that hasn't ended yet (or the one in progress).
+function upcomingWindow(schedule: ThemeSchedule, today: Date): EventWindow {
+  for (const year of [today.getFullYear() - 1, today.getFullYear(), today.getFullYear() + 1]) {
+    const w = windowFor(eventDateFor(schedule, year));
+    if (w.afterEnd >= today) return w;
   }
-  // Janela que atravessa a virada do ano (ex: 12-29 até 01-18)
-  return mmdd >= startMmDd || mmdd <= endMmDd;
+  return windowFor(eventDateFor(schedule, today.getFullYear() + 1));
+}
+
+// Accepts --date=YYYY-MM-DD (or MM-DD for the current year).
+function parseDateArg(arg: string | undefined): Date {
+  if (!arg) return startOfDay(new Date());
+  const parts = arg.split("-").map(Number);
+  if (parts.length === 3) return new Date(parts[0], parts[1] - 1, parts[2]);
+  if (parts.length === 2) return new Date(new Date().getFullYear(), parts[0] - 1, parts[1]);
+  throw new Error(`Data inválida em --date: "${arg}" (use YYYY-MM-DD)`);
 }
 
 function loadAllThemes(): ThemeConfig[] {
@@ -86,15 +178,40 @@ function loadAllThemes(): ThemeConfig[] {
   );
 }
 
-function resolveThemeForDate(mmdd: string): { active: ThemeConfig; isFallback: boolean } {
+interface ResolvedTheme {
+  active: ThemeConfig;
+  isFallback: boolean;
+  phase?: Phase;
+  window?: EventWindow;
+}
+
+// When windows overlap (e.g. Christmas → New Year, Easter → ONU Anniversary),
+// the theme in its event week wins over one in its "after" days, which wins over warm-up.
+function resolveThemeForDate(today: Date): ResolvedTheme {
   const all = loadAllThemes();
+  let best: (ResolvedTheme & { score: number; distance: number }) | null = null;
+
   for (const theme of all) {
-    if (theme.schedule && isMmDdInWindow(mmdd, theme.schedule.startDate, theme.schedule.endDate)) {
-      return { active: theme, isFallback: false };
+    if (!theme.schedule) continue;
+    for (const year of [today.getFullYear() - 1, today.getFullYear(), today.getFullYear() + 1]) {
+      const window = windowFor(eventDateFor(theme.schedule, year));
+      const phase = phaseOn(today, window);
+      if (!phase) continue;
+      const score = PHASE_PRIORITY[phase];
+      const distance = Math.abs(window.eventDate.getTime() - today.getTime());
+      if (!best || score > best.score || (score === best.score && distance < best.distance)) {
+        best = { active: theme, isFallback: false, phase, window, score, distance };
+      }
     }
   }
+
+  if (best) return { active: best.active, isFallback: false, phase: best.phase, window: best.window };
   const base = all.find((t) => t.id === "base-onu")!;
   return { active: base, isFallback: true };
+}
+
+function describeWindow(w: EventWindow): string {
+  return `${formatShort(w.warmupStart)} até ${formatShort(w.afterEnd)}`;
 }
 
 function loadIconAsDataUri(themeDir: string, iconRelPath?: string): string | null {
@@ -154,25 +271,29 @@ async function main() {
   const isAuto = args.includes("--auto");
   const isForce = args.includes("--force");
   const dateArg = args.find((a) => a.startsWith("--date="))?.split("=")[1];
-  const todayMmDd = dateArg || formatMmDd(new Date());
+  const today = parseDateArg(dateArg);
+  const todayLabel = formatDate(today);
 
   if (isSchedule) {
-    const all = loadAllThemes().filter((t) => t.schedule);
-    all.sort((a, b) => a.schedule!.eventDate.localeCompare(b.schedule!.eventDate));
-    console.log("📅 Calendário Anual de Eventos Sazonais (Ciclo de 3 Semanas = 1 antes + 1 evento + 1 depois):\n");
-    for (const t of all) {
-      const s = t.schedule!;
-      console.log(`🎯 ${t.name} (${t.id})`);
-      console.log(`   • Data Central  : ${s.eventDate} | Janela Total (${s.durationWeeks} semanas): ${s.startDate} até ${s.endDate}`);
-      console.log(`   • Semana 1 (Pré): ${s.phases.preEventWeek}`);
-      console.log(`   • Semana 2 (Evt): ${s.phases.eventWeek}`);
-      console.log(`   • Semana 3 (Pós): ${s.phases.postEventWeek}`);
-      console.log(`   • Pós-Ciclo     : Retorna automaticamente para "${s.fallbackTheme}"\n`);
-    }
-    const resolved = resolveThemeForDate(todayMmDd);
+    const all = loadAllThemes()
+      .filter((t) => t.schedule)
+      .map((t) => ({ theme: t, window: upcomingWindow(t.schedule!, today) }))
+      .sort((a, b) => a.window.warmupStart.getTime() - b.window.warmupStart.getTime());
     console.log(
-      `📌 Status em [${todayMmDd}]: Tema Ativo = "${resolved.active.id}" (${resolved.active.server.name})${
-        resolved.isFallback ? " [Padrão fora de janela de evento]" : " [Evento de 3 semanas em andamento]"
+      `📅 Próximos eventos (semanas de seg a dom: 1 semana de aquecimento + semana do evento + ${AFTER_DAYS} dias depois):\n`
+    );
+    for (const { theme: t, window: w } of all) {
+      console.log(`🎯 ${t.name} (${t.id})`);
+      console.log(`   • Data do evento   : ${formatShort(w.eventDate)}/${w.eventDate.getFullYear()}`);
+      console.log(`   • Aquecimento      : ${formatShort(w.warmupStart)} a ${formatShort(addDays(w.eventWeekStart, -1))}`);
+      console.log(`   • Semana do evento : ${formatShort(w.eventWeekStart)} a ${formatShort(w.eventWeekEnd)}`);
+      console.log(`   • Pós-evento       : ${formatShort(addDays(w.eventWeekEnd, 1))} a ${formatShort(w.afterEnd)}`);
+      console.log(`   • Depois           : "${t.schedule!.fallbackTheme}" a partir de ${formatShort(w.returnDate)} (se nenhum outro evento estiver ativo)\n`);
+    }
+    const resolved = resolveThemeForDate(today);
+    console.log(
+      `📌 Status em [${todayLabel}]: Tema Ativo = "${resolved.active.id}" (${resolved.active.server.name})${
+        resolved.isFallback ? " [Fora de janela de evento]" : ` [${PHASE_LABEL[resolved.phase!]}]`
       }`
     );
     return;
@@ -181,29 +302,31 @@ async function main() {
   let themeArg = args.find((a) => !a.startsWith("--"));
 
   if (isAuto) {
-    const resolved = resolveThemeForDate(todayMmDd);
+    const resolved = resolveThemeForDate(today);
     themeArg = resolved.active.id;
     console.log(
-      `🤖 [Modo Automático - Data ${todayMmDd}] -> Selecionado: "${themeArg}" (${
-        resolved.isFallback ? "Fora de janela de 3 semanas -> Base ONU" : `Janela ativa: ${resolved.active.schedule?.startDate} a ${resolved.active.schedule?.endDate}`
+      `🤖 [Modo Automático - Data ${todayLabel}] -> Selecionado: "${themeArg}" (${
+        resolved.isFallback
+          ? "Fora de janela de evento -> Base ONU"
+          : `${PHASE_LABEL[resolved.phase!]} · janela ${describeWindow(resolved.window!)}`
       })`
     );
   }
 
   if (isList || !themeArg) {
     const all = loadAllThemes();
-    const resolved = resolveThemeForDate(todayMmDd);
+    const resolved = resolveThemeForDate(today);
     console.log("🎨 Temas disponíveis no OFurryBot:");
     for (const data of all) {
       const schedInfo = data.schedule
-        ? `[Ciclo 3 sem: ${data.schedule.startDate} a ${data.schedule.endDate}]`
+        ? `[Próxima janela: ${describeWindow(upcomingWindow(data.schedule, today))}]`
         : `[Tema Permanente / Fallback]`;
       const activeMarker = resolved.active.id === data.id ? " 👈 ATIVO HOJE" : "";
       console.log(`  • ${data.id.padEnd(14)} → ${data.name.padEnd(36)} ${schedInfo}${activeMarker}`);
     }
     console.log("\nUso:");
     console.log("  bun run theme:list          # Lista os temas e mostra qual está ativo hoje");
-    console.log("  bun run theme:schedule      # Exibe o calendário completo das 3 semanas de cada evento");
+    console.log("  bun run theme:schedule      # Exibe as datas da próxima janela de cada evento");
     console.log("  bun run theme:dry <tema>    # Simula as alterações sem tocar no Discord");
     console.log("  bun run theme <tema>        # Aplica o tema manualmente no servidor Discord");
     console.log("  bun run theme:auto          # Aplica automaticamente o tema da semana ou restaura a base-onu");
@@ -228,7 +351,7 @@ async function main() {
   console.log(`🏛️  Servidor Alvo : ${theme.server.name} (ID: ${guildId})`);
   if (theme.schedule) {
     console.log(
-      `📅 Ciclo 3 Sem.  : ${theme.schedule.startDate} até ${theme.schedule.endDate} (Evento: ${theme.schedule.eventDate}) -> Volta p/ ${theme.schedule.fallbackTheme}`
+      `📅 Janela        : ${describeWindow(upcomingWindow(theme.schedule, today))} -> Volta p/ ${theme.schedule.fallbackTheme}`
     );
   } else {
     console.log(`📅 Ciclo         : Permanente (Base Oficial - fora de temporada de eventos)`);

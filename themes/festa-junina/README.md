@@ -1,29 +1,29 @@
-# 🔥 Tema: Festa Junina (`festa-junina`)
+# 🔥 Theme: Festa Junina (`festa-junina`)
 
-Tema especial de **São João / Festa Junina (Junho)** para a ONU. Utiliza molduras rústicas de espigas de milho (`🌽 ─── ... ─── 🌽`), separador ondulado de bandeirinha (`⸾`) e paleta quente de fogueira, milho, bandeirinha vermelha e roça.
+Special **São João / Festa Junina (June)** theme for the ONU. Uses rustic corn-cob frames (`🌽 ─── ... ─── 🌽`), a wavy flag separator (`⸾`) and a warm palette of bonfire, corn, red flags and countryside.
 
-- **Arquivo de Automação**: [`theme.json`](./theme.json)
-- **Logo Oficial de Festa Junina**: [`./assets/icon.png`](./assets/icon.png)
-- **Ciclo de Duração (3 Semanas)**: `10/06` a `30/06` (1 semana antes + semana de São João `24/06` + 1 semana depois → retorna para `base-onu` em `01/07`).
+- **Automation File**: [`theme.json`](./theme.json)
+- **Official Festa Junina Logo**: [`./assets/icon.png`](./assets/icon.png)
+- **Event Window**: Jun 24 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
 
 <p align="left">
-  <img src="./assets/icon.png" width="180" alt="Logo Festa Junina ONU" />
+  <img src="./assets/icon.png" width="180" alt="ONU Festa Junina logo" />
 </p>
 
 ---
 
-## 🏛️ Identidade do Servidor
+## 🏛️ Server Identity
 
-| Propriedade | Base ONU | Tema Festa Junina |
+| Property | Base ONU | Festa Junina Theme |
 | :--- | :--- | :--- |
-| **Nome do Servidor** | `Organização das Nações Unidas` | `Organização das Nações Juninas 🔥` |
-| **Moldura de Categoria** | `▬▬▬▬▬▬  Nome  ▬▬▬▬▬▬` | `🌽 ─── Nome ─── 🌽` |
-| **Separador de Canal** | `│` | `⸾` |
-| **Separador de Cargos** | `-----------------` | `─── 🔥 ───` |
+| **Server Name** | `Organização das Nações Unidas` | `Organização das Nações Juninas 🔥` |
+| **Category Frame** | `▬▬▬▬▬▬  Name  ▬▬▬▬▬▬` | `🌽 ─── Name ─── 🌽` |
+| **Channel Separator** | `│` | `⸾` |
+| **Role Separator** | `-----------------` | `─── 🔥 ───` |
 
 ---
 
-## 📂 Estrutura de Categorias e Canais
+## 📂 Category & Channel Structure
 
 ```text
 Organização das Nações Juninas 🔥
@@ -48,12 +48,12 @@ Organização das Nações Juninas 🔥
 
 ---
 
-## 🛡️ Hierarquia Principal de Cargos (Paleta de São João)
+## 🛡️ Main Role Hierarchy (São João Palette)
 
-| Escalão | Role ID | Nome Original | Nome na Festa Junina | Cor Hex | Estilo da Cor |
+| Tier | Role ID | Original Name | Festa Junina Name | Hex Color | Color Style |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Tier 1** | `794044179029819392` | `Secretariado` | `🔥 Coronéis do Arraial` | `#E65100` | 🟠 Laranja Fogueira |
-| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `🤠 Xerifes da Quadrilha` | `#FBC02D` | 🟡 Amarelo Milho / Palha |
-| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🪗 Sanfoneiros Diplomáticos` | `#D32F2F` | 🔴 Vermelho Bandeirinha |
-| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🌽 Caipiras da Assembleia` | `#7CB342` | 🟢 Verde Roça |
-| **Separadores (x4)** | `900181759507968031` etc. | `-----------------` | `─── 🔥 ───` | `None` | Fogueiras divisoras |
+| **Tier 1** | `794044179029819392` | `Secretariado` | `🔥 Coronéis do Arraial` | `#E65100` | 🟠 Bonfire orange |
+| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `🤠 Xerifes da Quadrilha` | `#FBC02D` | 🟡 Corn / straw yellow |
+| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🪗 Sanfoneiros Diplomáticos` | `#D32F2F` | 🔴 Party-flag red |
+| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🌽 Caipiras da Assembleia` | `#7CB342` | 🟢 Countryside green |
+| **Separators (x4)** | `900181759507968031` etc. | `-----------------` | `─── 🔥 ───` | `None` | Bonfire dividers |

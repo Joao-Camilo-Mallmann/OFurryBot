@@ -5,14 +5,6 @@
   "guildId": "561721456405381123",
   "schedule": {
     "eventDate": "03-31",
-    "startDate": "03-17",
-    "endDate": "04-06",
-    "durationWeeks": 3,
-    "phases": {
-      "preEventWeek": "03-17 a 03-23 (1 semana antes)",
-      "eventWeek": "03-24 a 03-30 (Semana do Aniversário 31/03)",
-      "postEventWeek": "03-31 a 04-06 (1 semana depois)"
-    },
     "fallbackTheme": "base-onu"
   },
   "server": {
