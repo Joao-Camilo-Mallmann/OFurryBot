@@ -1,29 +1,29 @@
-# 🎃 Tema: Halloween (`halloween`)
+# 🎃 Theme: Halloween (`halloween`)
 
-Tema especial de **Dia das Bruxas (Outubro)** para a ONU. Substitui as barras retas por molduras arredondadas góticas (`╭─── 🎃 ... ───╮`), separador vertical grosso (`┃`) e paleta sombria.
+Special **Halloween (October)** theme for the ONU. Replaces the straight bars with rounded gothic frames (`╭─── 🎃 ... ───╮`), a thick vertical separator (`┃`) and a dark palette.
 
-- **Arquivo de Automação**: [`theme.json`](./theme.json)
-- **Logo Oficial de Halloween**: [`./assets/icon.png`](./assets/icon.png)
-- **Ciclo de Duração (3 Semanas)**: `17/10` a `06/11` (1 semana antes + semana de Halloween `31/10` + 1 semana depois → retorna para `base-onu` em `07/11`).
+- **Automation File**: [`theme.json`](./theme.json)
+- **Official Halloween Logo**: [`./assets/icon.png`](./assets/icon.png)
+- **Event Window**: Oct 31 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
 
 <p align="left">
-  <img src="./assets/icon.png" width="180" alt="Logo Halloween ONU" />
+  <img src="./assets/icon.png" width="180" alt="ONU Halloween logo" />
 </p>
 
 ---
 
-## 🏛️ Identidade do Servidor
+## 🏛️ Server Identity
 
-| Propriedade | Base ONU | Tema Halloween |
+| Property | Base ONU | Halloween Theme |
 | :--- | :--- | :--- |
-| **Nome do Servidor** | `Organização das Nações Unidas` | `Organização das Nações Assombradas 🎃` |
-| **Moldura de Categoria** | `▬▬▬▬▬▬  Nome  ▬▬▬▬▬▬` | `╭─── 🎃 Nome 🎃 ───╮` |
-| **Separador de Canal** | `│` | `┃` |
-| **Separador de Cargos** | `-----------------` | `─── 🦇 ───` |
+| **Server Name** | `Organização das Nações Unidas` | `Organização das Nações Assombradas 🎃` |
+| **Category Frame** | `▬▬▬▬▬▬  Name  ▬▬▬▬▬▬` | `╭─── 🎃 Name 🎃 ───╮` |
+| **Channel Separator** | `│` | `┃` |
+| **Role Separator** | `-----------------` | `─── 🦇 ───` |
 
 ---
 
-## 📂 Estrutura de Categorias e Canais
+## 📂 Category & Channel Structure
 
 ```text
 Organização das Nações Assombradas 🎃
@@ -48,12 +48,12 @@ Organização das Nações Assombradas 🎃
 
 ---
 
-## 🛡️ Hierarquia Principal de Cargos (Paleta de Halloween)
+## 🛡️ Main Role Hierarchy (Halloween Palette)
 
-| Escalão | Role ID | Nome Original | Nome no Halloween | Cor Hex | Estilo da Cor |
+| Tier | Role ID | Original Name | Halloween Name | Hex Color | Color Style |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Tier 1** | `794044179029819392` | `Secretariado` | `🎃 Lordes das Sombras` | `#FF6B00` | 🟠 Laranja Abóbora |
-| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `💀 Inquisidores Supremos` | `#9B59B6` | 🟣 Roxo Necromante |
-| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🧛 Emissários Noturnos` | `#C0392B` | 🔴 Vermelho Vampiro |
-| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `👻 Almas da Assembleia` | `#2ECC71` | 🟢 Verde Ectoplasma |
-| **Separadores (x4)** | `900181759507968031` etc. | `-----------------` | `─── 🦇 ───` | `None` | Morcegos divisores |
+| **Tier 1** | `794044179029819392` | `Secretariado` | `🎃 Lordes das Sombras` | `#FF6B00` | 🟠 Pumpkin orange |
+| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `💀 Inquisidores Supremos` | `#9B59B6` | 🟣 Necromancer purple |
+| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🧛 Emissários Noturnos` | `#C0392B` | 🔴 Vampire red |
+| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `👻 Almas da Assembleia` | `#2ECC71` | 🟢 Ectoplasm green |
+| **Separators (x4)** | `900181759507968031` etc. | `-----------------` | `─── 🦇 ───` | `None` | Bat dividers |

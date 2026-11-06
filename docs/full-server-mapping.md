@@ -1,29 +1,29 @@
-# Mapeamento Bruto Completo — Servidores ONU (Referência de Segurança)
+# Full Raw Mapping — ONU Servers (Security Reference)
 
-Este documento preserva **100% dos dados brutos originais** extraídos via Discord MCP dos dois servidores em `2026-10-20`, incluindo todos os **48 cargos** (inclusive os cargos customizados/zoeira e bots que não são alterados pelos temas), **sobrescritas de permissão (bitmasks)** e **54 emojis customizados**.
+This document keeps **100% of the original raw data** pulled via Discord MCP from both servers on `2026-10-20`, including all **48 roles** (also the custom/joke roles and bots that themes don't change), **permission overwrites (bitmasks)** and **54 custom emojis**.
 
-![Base da Organização das Nações Unidas](../img/onu-base.png)
+![Organização das Nações Unidas base](../img/onu-base.png)
 
 ---
 
-## 🌐 1. Informações Gerais dos Servidores
+## 🌐 1. General Server Info
 
-| Propriedade | Servidor Principal (Base Oficial) | Servidor Secundário (Laboratório/Backup) |
+| Property | Main Server (Official Base) | Secondary Server (Lab/Backup) |
 | :--- | :--- | :--- |
-| **Nome** | `Organização das Nações Unidas` | `ONU` |
+| **Name** | `Organização das Nações Unidas` | `ONU` |
 | **Guild ID** | `561721456405381123` | `790382141254795274` |
 | **Owner** | `jcamilo12` | `jcamilo12` |
-| **Criado em** | `2019-03-31` | `2020-12-21` |
-| **Membros** | `102` | `8` |
-| **Ícone (Hash)** | `dba50749a2e628a739d751d8fed9fb9a` | `4d5deb6f20e8724882a0da28db88f116` |
-| **URL do Ícone** | [CDN Link](https://cdn.discordapp.com/icons/561721456405381123/dba50749a2e628a739d751d8fed9fb9a.png?size=1024) | [CDN Link](https://cdn.discordapp.com/icons/790382141254795274/4d5deb6f20e8724882a0da28db88f116.png?size=1024) |
-| **Estrutura** | 3 Categorias · 5 Texto · 6 Voz · 48 Cargos · 54 Emojis | 3 Categorias · 8 Texto · 5 Voz · 20 Cargos · 1 Emoji |
+| **Created on** | `2019-03-31` | `2020-12-21` |
+| **Members** | `102` | `8` |
+| **Icon (Hash)** | `dba50749a2e628a739d751d8fed9fb9a` | `4d5deb6f20e8724882a0da28db88f116` |
+| **Icon URL** | [CDN Link](https://cdn.discordapp.com/icons/561721456405381123/dba50749a2e628a739d751d8fed9fb9a.png?size=1024) | [CDN Link](https://cdn.discordapp.com/icons/790382141254795274/4d5deb6f20e8724882a0da28db88f116.png?size=1024) |
+| **Structure** | 3 Categories · 5 Text · 6 Voice · 48 Roles · 54 Emojis | 3 Categories · 8 Text · 5 Voice · 20 Roles · 1 Emoji |
 
 ---
 
-## 🔐 2. Mapeamento de Permissões (Overwrites por Canal/Categoria — `561721456405381123`)
+## 🔐 2. Permission Mapping (Overwrites per Channel/Category — `561721456405381123`)
 
-| Canal / Categoria | Cargo (Role) | Allow (Permitido) | Deny (Negado) |
+| Channel / Category | Role | Allow | Deny |
 | :--- | :--- | :--- | :--- |
 | **📁 `▬▬▬▬▬▬  Geral  ▬▬▬▬▬▬`** (`794044198881198090`) | `@everyone` | `View Channels`, `Create Instant Invite`, `Send Messages`, `Manage Messages`, `Read History` (`6755399441132545`) | — |
 | | `Orion Mute` | — | `Add Reactions`, `Send Messages`, `Connect`, `Speak` (`3147840`) |
@@ -69,64 +69,64 @@ Este documento preserva **100% dos dados brutos originais** extraídos via Disco
 
 ---
 
-## 🛡️ 3. Todos os 48 Cargos (Roles) em Ordem Hierárquica (`561721456405381123`)
+## 🛡️ 3. All 48 Roles in Hierarchy Order (`561721456405381123`)
 
-| Pos | Nome do Cargo | Role ID | Cor Hex (Original) | RGB | Hoisted | Mentionable | Permissions (Bitmask) | Escopo nos Temas |
+| Pos | Role Name | Role ID | Hex Color (Original) | RGB | Hoisted | Mentionable | Permissions (Bitmask) | Theme Scope |
 | :-: | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `46` | `ADM` | `900181942983622736` | `None` | `536870911` | ❌ | ❌ | `4294967304` | Fixo (Admin) |
-| `45` | `-----------------` | `900181759507968031` | `None` | `536870911` | ❌ | ❌ | `1071627896832` | **Tematizável (Separador 1)** |
-| `44` | `Xenon` | `738439202269823108` | `None` | `536870911` | ❌ | ❌ | `8` | Fixo (Bot) |
-| `43` | `Orion Mute` | `866735906849161227` | `None` | `536870911` | ❌ | ❌ | `0` | Fixo (Mute) |
-| `42` | `Loritta` | `561725393451745300` | `None` | `536870911` | ❌ | ❌ | `4512397800767679` | Fixo (Bot) |
-| `41` | `Dyno` | `880610908957736971` | `None` | `536870911` | ❌ | ❌ | `1513962695871` | Fixo (Bot) |
-| `40` | `Oficiais` | `767772911112028181` | `None` | `536870911` | ❌ | ❌ | `8` | Fixo (Admin) |
-| `39` | `-----------------` | `845826404380835841` | `None` | `536870911` | ❌ | ❌ | `0` | **Tematizável (Separador 2)** |
-| `38` | `Secretariado` | `794044179029819392` | `None` (`#5B92E5` na Base) | `536870911` | ✅ | ❌ | `6782320278765307` | **Tematizável (Hierarquia 1)** |
-| `37` | `ADM` | `957720003594059776` | `#E67E22` | `15105570` | ❌ | ❌ | `1071627897856` | Fixo |
-| `36` | `Mandrake` | `794044182020096020` | `#E74C3C` | `15158332` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `35` | `Crente` | `818916995252092938` | `#E91E63` | `15277667` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `34` | `Top 3 no kart da empresa 🤙🤙` | `819241064950267944` | `#19859C` | `1672604` | ❌ | ✅ | `0` | Intocado (Customizado) |
-| `33` | `Fanboy de Gintama` | `854369905418567701` | `#E67E22` | `15105570` | ❌ | ❌ | `109555222528` | Intocado (Customizado) |
-| `32` | `Ragebaiter` | `1459964959701078275` | `#79D7FD` | `7985149` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `31` | `Gostosin` | `794044180635582465` | `#010000` | `65536` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `30` | `-----------------` | `854712377982976010` | `None` | `536870911` | ❌ | ❌ | `109555222528` | **Tematizável (Separador 3)** |
-| `29` | `Corte Jurídica` | `845826535810269225` | `None` (`#F1C40F` na Base) | `536870911` | ✅ | ❌ | `6783918023376593` | **Tematizável (Hierarquia 2)** |
-| `28` | `Garoto de Programa de Luxo` | `1239683781686857748` | `#E91E63` | `15277667` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `27` | `Colono exadada` | `906512032382214144` | `#206694` | `2123412` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `26` | `Amém` | `870463624823570524` | `#FFFCFC` | `16776444` | ✅ | ❌ | `246994176000` | Intocado (Customizado) |
-| `25` | `General` | `877706340833820692` | `#9DDD99` | `10345881` | ❌ | ❌ | `521872082944` | Intocado (Customizado) |
-| `24` | `Sábio` | `877705549540626472` | `#9B59B6` | `10181046` | ❌ | ❌ | `521872082944` | Intocado (Customizado) |
-| `23` | `Batedor de Carteado` | `794044180351549461` | `#1ABC9C` | `1752220` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `22` | `Comedor De Casadas` | `904810944427868200` | `#E91E63` | `15277667` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `21` | `2D` | `794044186952466474` | `#206694` | `2123412` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `20` | `DEUS VITÃO` | `794044187430748161` | `#C7B133` | `13087027` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `19` | `PT` | `904710864756690954` | `#FC0303` | `16515843` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `18` | `Senpai` | `966725547621228604` | `#408F5A` | `4231002` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `17` | `Rato Aquático` | `966725537198407750` | `#BC2E25` | `12332581` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `16` | `As Gurias` | `1044043802324766842` | `#DF2493` | `14623891` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `15` | `Ta pegando Fogo Bixo` | `1436851818436231198` | `#FF0000` | `16711680` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `14` | `LoiraGostosa` | `1507929418423734344` | `#F1C40F` | `15844367` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `13` | `Jogador de Gayshit🤮🤮🤮🤡🤡` | `1357499683601125548` | `None` | `536870911` | ✅ | ✅ | `0` | Intocado (Customizado) |
-| `12` | `Pri Player` | `995790354634788935` | `#C56767` | `12937063` | ❌ | ❌ | `1071627896832` | Intocado (Customizado) |
-| `11` | `Jogador de Ark💩💩💩` | `1357499106691514388` | `#2ECC71` | `3066993` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `10` | `Allahu Akbar` | `1201957347740893234` | `#F1C40F` | `15844367` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `9` | `éOStagi` | `1532936652257755256` | `#0A0505` | `656645` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `8` | `Gorodo` | `1485390103390978201` | `#9B59B6` | `10181046` | ❌ | ❌ | `0` | Intocado (Customizado) |
-| `7` | `Server Booster` | `786554804963901462` | `#F353CA` | `15946698` | ❌ | ❌ | `0` | Fixo (Sistema) |
-| `6` | `-----------------` | `794044188408283217` | `None` | `536870911` | ❌ | ❌ | `0` | **Tematizável (Separador 4)** |
-| `5` | `Corpo Diplomático` | `794044189042147340` | `#95A5A6` | `9807270` | ✅ | ❌ | `8941840223809` | **Tematizável (Hierarquia 3)** |
-| `4` | `Assembleia Geral` | `794044191951945778` | `#1ABC9C` | `1752220` | ✅ | ❌ | `6546640449` | **Tematizável (Hierarquia 4)** |
-| `3` | `Hydra` | `1043677923854532630` | `None` | `536870911` | ❌ | ❌ | `6755399478144344` | Fixo (Bot) |
-| `2` | `Euphony` | `1480025901079986241` | `None` | `536870911` | ❌ | ❌ | `20204552` | Fixo (Bot) |
-| `1` | `Jockie Music` | `1480026205230072009` | `None` | `536870911` | ❌ | ❌ | `8` | Fixo (Bot) |
-| `0` | `FurryBOT` | `1562260850071314506` | `None` | `536870911` | ❌ | ❌ | `8` | Fixo (`OFurryBot`) |
-| `-1` | `@everyone` | `561721456405381123` | `None` | `536870911` | ❌ | ❌ | `2222085116004352` | Fixo |
+| `46` | `ADM` | `900181942983622736` | `None` | `536870911` | ❌ | ❌ | `4294967304` | Fixed (Admin) |
+| `45` | `-----------------` | `900181759507968031` | `None` | `536870911` | ❌ | ❌ | `1071627896832` | **Themeable (Separator 1)** |
+| `44` | `Xenon` | `738439202269823108` | `None` | `536870911` | ❌ | ❌ | `8` | Fixed (Bot) |
+| `43` | `Orion Mute` | `866735906849161227` | `None` | `536870911` | ❌ | ❌ | `0` | Fixed (Mute) |
+| `42` | `Loritta` | `561725393451745300` | `None` | `536870911` | ❌ | ❌ | `4512397800767679` | Fixed (Bot) |
+| `41` | `Dyno` | `880610908957736971` | `None` | `536870911` | ❌ | ❌ | `1513962695871` | Fixed (Bot) |
+| `40` | `Oficiais` | `767772911112028181` | `None` | `536870911` | ❌ | ❌ | `8` | Fixed (Admin) |
+| `39` | `-----------------` | `845826404380835841` | `None` | `536870911` | ❌ | ❌ | `0` | **Themeable (Separator 2)** |
+| `38` | `Secretariado` | `794044179029819392` | `None` (`#5B92E5` in Base) | `536870911` | ✅ | ❌ | `6782320278765307` | **Themeable (Hierarchy 1)** |
+| `37` | `ADM` | `957720003594059776` | `#E67E22` | `15105570` | ❌ | ❌ | `1071627897856` | Fixed |
+| `36` | `Mandrake` | `794044182020096020` | `#E74C3C` | `15158332` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `35` | `Crente` | `818916995252092938` | `#E91E63` | `15277667` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `34` | `Top 3 no kart da empresa 🤙🤙` | `819241064950267944` | `#19859C` | `1672604` | ❌ | ✅ | `0` | Untouched (Custom) |
+| `33` | `Fanboy de Gintama` | `854369905418567701` | `#E67E22` | `15105570` | ❌ | ❌ | `109555222528` | Untouched (Custom) |
+| `32` | `Ragebaiter` | `1459964959701078275` | `#79D7FD` | `7985149` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `31` | `Gostosin` | `794044180635582465` | `#010000` | `65536` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `30` | `-----------------` | `854712377982976010` | `None` | `536870911` | ❌ | ❌ | `109555222528` | **Themeable (Separator 3)** |
+| `29` | `Corte Jurídica` | `845826535810269225` | `None` (`#F1C40F` in Base) | `536870911` | ✅ | ❌ | `6783918023376593` | **Themeable (Hierarchy 2)** |
+| `28` | `Garoto de Programa de Luxo` | `1239683781686857748` | `#E91E63` | `15277667` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `27` | `Colono exadada` | `906512032382214144` | `#206694` | `2123412` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `26` | `Amém` | `870463624823570524` | `#FFFCFC` | `16776444` | ✅ | ❌ | `246994176000` | Untouched (Custom) |
+| `25` | `General` | `877706340833820692` | `#9DDD99` | `10345881` | ❌ | ❌ | `521872082944` | Untouched (Custom) |
+| `24` | `Sábio` | `877705549540626472` | `#9B59B6` | `10181046` | ❌ | ❌ | `521872082944` | Untouched (Custom) |
+| `23` | `Batedor de Carteado` | `794044180351549461` | `#1ABC9C` | `1752220` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `22` | `Comedor De Casadas` | `904810944427868200` | `#E91E63` | `15277667` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `21` | `2D` | `794044186952466474` | `#206694` | `2123412` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `20` | `DEUS VITÃO` | `794044187430748161` | `#C7B133` | `13087027` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `19` | `PT` | `904710864756690954` | `#FC0303` | `16515843` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `18` | `Senpai` | `966725547621228604` | `#408F5A` | `4231002` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `17` | `Rato Aquático` | `966725537198407750` | `#BC2E25` | `12332581` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `16` | `As Gurias` | `1044043802324766842` | `#DF2493` | `14623891` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `15` | `Ta pegando Fogo Bixo` | `1436851818436231198` | `#FF0000` | `16711680` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `14` | `LoiraGostosa` | `1507929418423734344` | `#F1C40F` | `15844367` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `13` | `Jogador de Gayshit🤮🤮🤮🤡🤡` | `1357499683601125548` | `None` | `536870911` | ✅ | ✅ | `0` | Untouched (Custom) |
+| `12` | `Pri Player` | `995790354634788935` | `#C56767` | `12937063` | ❌ | ❌ | `1071627896832` | Untouched (Custom) |
+| `11` | `Jogador de Ark💩💩💩` | `1357499106691514388` | `#2ECC71` | `3066993` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `10` | `Allahu Akbar` | `1201957347740893234` | `#F1C40F` | `15844367` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `9` | `éOStagi` | `1532936652257755256` | `#0A0505` | `656645` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `8` | `Gorodo` | `1485390103390978201` | `#9B59B6` | `10181046` | ❌ | ❌ | `0` | Untouched (Custom) |
+| `7` | `Server Booster` | `786554804963901462` | `#F353CA` | `15946698` | ❌ | ❌ | `0` | Fixed (System) |
+| `6` | `-----------------` | `794044188408283217` | `None` | `536870911` | ❌ | ❌ | `0` | **Themeable (Separator 4)** |
+| `5` | `Corpo Diplomático` | `794044189042147340` | `#95A5A6` | `9807270` | ✅ | ❌ | `8941840223809` | **Themeable (Hierarchy 3)** |
+| `4` | `Assembleia Geral` | `794044191951945778` | `#1ABC9C` | `1752220` | ✅ | ❌ | `6546640449` | **Themeable (Hierarchy 4)** |
+| `3` | `Hydra` | `1043677923854532630` | `None` | `536870911` | ❌ | ❌ | `6755399478144344` | Fixed (Bot) |
+| `2` | `Euphony` | `1480025901079986241` | `None` | `536870911` | ❌ | ❌ | `20204552` | Fixed (Bot) |
+| `1` | `Jockie Music` | `1480026205230072009` | `None` | `536870911` | ❌ | ❌ | `8` | Fixed (Bot) |
+| `0` | `FurryBOT` | `1562260850071314506` | `None` | `536870911` | ❌ | ❌ | `8` | Fixed (`OFurryBot`) |
+| `-1` | `@everyone` | `561721456405381123` | `None` | `536870911` | ❌ | ❌ | `2222085116004352` | Fixed |
 
 ---
 
-## 😀 4. Todos os 54 Emojis Customizados (`561721456405381123`)
+## 😀 4. All 54 Custom Emojis (`561721456405381123`)
 
-| Nome | Emoji ID | Animado | Sintaxe Discord | URL Direta (CDN) |
+| Name | Emoji ID | Animated | Discord Syntax | Direct URL (CDN) |
 | :--- | :--- | :---: | :--- | :--- |
 | `JCcarioca` | `569335951088680980` | ❌ | `<:JCcarioca:569335951088680980>` | [PNG](https://cdn.discordapp.com/emojis/569335951088680980.png) |
 | `COMUNISMO` | `655812796692561920` | ❌ | `<:COMUNISMO:655812796692561920>` | [PNG](https://cdn.discordapp.com/emojis/655812796692561920.png) |
@@ -185,9 +185,9 @@ Este documento preserva **100% dos dados brutos originais** extraídos via Disco
 
 ---
 
-## 🏛️ 5. Mapeamento do Servidor Secundário (`ONU` — ID: `790382141254795274`)
+## 🏛️ 5. Secondary Server Mapping (`ONU` — ID: `790382141254795274`)
 
-### Canais Atuais no Servidor Secundário
+### Current Channels on the Secondary Server
 - **📁 `╭────── Geral ───────╮`** (`791071510731292682`)
   - `# geral-do-geral` (`791071460487331840`)
   - `# cartas` (`791071610538295296`)
@@ -205,8 +205,8 @@ Este documento preserva **100% dos dados brutos originais** extraídos via Disco
   - `# backup` (`792506430279778314`)
   - `# ai-generate` (`1088065722829246525`)
 
-### Cargos Atuais no Servidor Secundário (`790382141254795274`)
-| Pos | Nome | Role ID | Cor Hex | Hoisted | Permissions |
+### Current Roles on the Secondary Server (`790382141254795274`)
+| Pos | Name | Role ID | Hex Color | Hoisted | Permissions |
 | :-: | :--- | :--- | :---: | :---: | :--- |
 | `18` | `<3` | `791065399767990293` | `None` | ✅ | `6442450952` |
 | `17` | `Representantes` | `791065400388616213` | `None` | ✅ | `6442450952` |

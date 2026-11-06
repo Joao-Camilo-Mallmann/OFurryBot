@@ -1,29 +1,29 @@
-# 🎆 Tema: Ano Novo (`ano-novo`)
+# 🎆 Theme: New Year (`ano-novo`)
 
-Tema especial de **Réveillon / Ano Novo (Fim de Dezembro / Janeiro)** para a ONU. Utiliza traços contínuos luminosos (`✨ ━━━ ... ━━━ ✨`), separador duplo tracejado (`╏`) e paleta de ouro champagne, âmbar e prata.
+Special **New Year's Eve / New Year (late December / January)** theme for the ONU. Uses bright solid lines (`✨ ━━━ ... ━━━ ✨`), a dashed double separator (`╏`) and a champagne gold, amber and silver palette.
 
-- **Arquivo de Automação**: [`theme.json`](./theme.json)
-- **Logo Oficial de Ano Novo**: [`./assets/icon.png`](./assets/icon.png)
-- **Ciclo de Duração (3 Semanas)**: `29/12` a `18/01` (Pré-Réveillon pós-Natal + semana da Virada `01/01` + 1 semana depois → retorna para `base-onu` em `19/01`).
+- **Automation File**: [`theme.json`](./theme.json)
+- **Official New Year Logo**: [`./assets/icon.png`](./assets/icon.png)
+- **Event Window**: Jan 1 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
 
 <p align="left">
-  <img src="./assets/icon.png" width="180" alt="Logo Ano Novo ONU" />
+  <img src="./assets/icon.png" width="180" alt="ONU New Year logo" />
 </p>
 
 ---
 
-## 🏛️ Identidade do Servidor
+## 🏛️ Server Identity
 
-| Propriedade | Base ONU | Tema Ano Novo |
-| :--- | :--- | :--- |
-| **Nome do Servidor** | `Organização das Nações Unidas` | `Organização das Nações Renovadas 🎆` |
-| **Moldura de Categoria** | `▬▬▬▬▬▬  Nome  ▬▬▬▬▬▬` | `✨ ━━━ Nome ━━━ ✨` |
-| **Separador de Canal** | `│` | `╏` |
-| **Separador de Cargos** | `-----------------` | `━━━ ✨ ━━━` |
+| Property              | Base ONU                        | New Year Theme                        |
+| :-------------------- | :------------------------------ | :------------------------------------ |
+| **Server Name**       | `Organização das Nações Unidas` | `Organização das Nações Renovadas 🎆` |
+| **Category Frame**    | `▬▬▬▬▬▬  Name  ▬▬▬▬▬▬`          | `✨ ━━━ Name ━━━ ✨`                  |
+| **Channel Separator** | `│`                             | `╏`                                   |
+| **Role Separator**    | `-----------------`             | `━━━ ✨ ━━━`                          |
 
 ---
 
-## 📂 Estrutura de Categorias e Canais
+## 📂 Category & Channel Structure
 
 ```text
 Organização das Nações Renovadas 🎆
@@ -48,12 +48,12 @@ Organização das Nações Renovadas 🎆
 
 ---
 
-## 🛡️ Hierarquia Principal de Cargos (Paleta de Réveillon)
+## 🛡️ Main Role Hierarchy (New Year's Eve Palette)
 
-| Escalão | Role ID | Nome Original | Nome no Ano Novo | Cor Hex | Estilo da Cor |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **Tier 1** | `794044179029819392` | `Secretariado` | `🎆 Soberanos do Novo Ciclo` | `#FFD700` | 🟡 Ouro Champagne |
-| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `🥂 Guardiões do Tempo` | `#F4A261` | 🟠 Âmbar Solar |
-| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `✨ Embaixadores da Virada` | `#90E0EF` | 🔵 Azul Celeste Cristal |
-| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🎇 Cidadãos do Novo Ano` | `#E0FBFC` | ⚪ Branco Réveillon |
-| **Separadores (x4)** | `900181759507968031` etc. | `-----------------` | `━━━ ✨ ━━━` | `None` | Estrelas douradas divisoras |
+| Tier                | Role ID                   | Original Name       | New Year Name                | Hex Color | Color Style             |
+| :------------------ | :------------------------ | :------------------ | :--------------------------- | :-------: | :---------------------- |
+| **Tier 1**          | `794044179029819392`      | `Secretariado`      | `🎆 Soberanos do Novo Ciclo` | `#FFD700` | 🟡 Champagne gold       |
+| **Tier 2**          | `845826535810269225`      | `Corte Jurídica`    | `🥂 Guardiões do Tempo`      | `#F4A261` | 🟠 Solar amber          |
+| **Tier 3**          | `794044189042147340`      | `Corpo Diplomático` | `✨ Embaixadores da Virada`  | `#90E0EF` | 🔵 Crystal sky blue     |
+| **Tier 4**          | `794044191951945778`      | `Assembleia Geral`  | `🎇 Cidadãos do Novo Ano`    | `#E0FBFC` | ⚪ New Year's Eve white |
+| **Separators (x4)** | `900181759507968031` etc. | `-----------------` | `━━━ ✨ ━━━`                 |  `None`   | Golden star dividers    |

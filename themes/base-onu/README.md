@@ -1,31 +1,31 @@
-# 🌐 Tema: Base Oficial (`base-onu`)
+# 🌐 Theme: Official Base (`base-onu`)
 
-Este é o **tema padrão oficial** da **Organização das Nações Unidas (ONU)**. Serve como ponto de restauração sempre que um evento sazonal (Halloween, Natal, Ano Novo, Páscoa) se encerra.
+This is the **official default theme** of the **Organização das Nações Unidas (ONU)**. It is the restore point whenever a seasonal event (Halloween, Christmas, New Year, Easter) ends.
 
-- **Arquivo de Automação**: [`theme.json`](./theme.json)
-- **Logo Estática Oficial**: [`./assets/icon.png`](./assets/icon.png)
-- **Logo Animada (GIF)**: [`./assets/icon.gif`](./assets/icon.gif)
-- **Preview de Referência**: [`../../img/onu-base.png`](../../img/onu-base.png)
+- **Automation File**: [`theme.json`](./theme.json)
+- **Official Static Logo**: [`./assets/icon.png`](./assets/icon.png)
+- **Animated Logo (GIF)**: [`./assets/icon.gif`](./assets/icon.gif)
+- **Reference Preview**: [`../../img/onu-base.png`](../../img/onu-base.png)
 
 <p align="left">
-  <img src="./assets/icon.png" width="140" alt="Logo Base ONU" />
-  <img src="./assets/icon.gif" width="140" alt="Logo Animada Base ONU" />
+  <img src="./assets/icon.png" width="140" alt="ONU base logo" />
+  <img src="./assets/icon.gif" width="140" alt="ONU base animated logo" />
 </p>
 
 ---
 
-## 🏛️ Identidade do Servidor
+## 🏛️ Server Identity
 
-| Propriedade | Valor |
+| Property | Value |
 | :--- | :--- |
-| **Nome do Servidor** | `Organização das Nações Unidas` |
-| **Moldura de Categoria** | `▬▬▬▬▬▬  Nome  ▬▬▬▬▬▬` |
-| **Separador de Canal** | `│` |
-| **Separador de Cargos** | `-----------------` |
+| **Server Name** | `Organização das Nações Unidas` |
+| **Category Frame** | `▬▬▬▬▬▬  Name  ▬▬▬▬▬▬` |
+| **Channel Separator** | `│` |
+| **Role Separator** | `-----------------` |
 
 ---
 
-## 📂 Estrutura de Categorias e Canais
+## 📂 Category & Channel Structure
 
 ```text
 Organização das Nações Unidas
@@ -50,15 +50,15 @@ Organização das Nações Unidas
 
 ---
 
-## 🛡️ Hierarquia Principal de Cargos (Paleta Diplomática Oficial)
+## 🛡️ Main Role Hierarchy (Official Diplomatic Palette)
 
 > [!NOTE]
-> Apenas os 4 cargos da Hierarquia Principal e os 4 separadores visuais são alterados pelos temas. Todos os demais cargos customizados/zoeira permanecem intocados.
+> Only the 4 main hierarchy roles and the 4 visual separators are changed by themes. All other custom/joke roles stay untouched.
 
-| Escalão | Role ID | Nome na Base | Cor Hex | Significado da Cor |
+| Tier | Role ID | Base Name | Hex Color | Color Meaning |
 | :--- | :--- | :--- | :---: | :--- |
-| **Tier 1 (Topo)** | `794044179029819392` | `Secretariado` | `#5B92E5` | 🔵 Azul Oficial da Bandeira da ONU |
-| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `#F1C40F` | 🟡 Dourado Soberano da Justiça |
-| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `#95A5A6` | ⚪ Prata Diplomático |
-| **Tier 4 (Base)** | `794044191951945778` | `Assembleia Geral` | `#1ABC9C` | 🟢 Turquesa Assembleia |
-| **Separadores (x4)** | `900181759507968031`, `845826404380835841`, `854712377982976010`, `794044188408283217` | `-----------------` | `None` | Traço clássico padrão |
+| **Tier 1 (Top)** | `794044179029819392` | `Secretariado` | `#5B92E5` | 🔵 Official UN flag blue |
+| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `#F1C40F` | 🟡 Sovereign justice gold |
+| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `#95A5A6` | ⚪ Diplomatic silver |
+| **Tier 4 (Base)** | `794044191951945778` | `Assembleia Geral` | `#1ABC9C` | 🟢 Assembly turquoise |
+| **Separators (x4)** | `900181759507968031`, `845826404380835841`, `854712377982976010`, `794044188408283217` | `-----------------` | `None` | Classic default dash |

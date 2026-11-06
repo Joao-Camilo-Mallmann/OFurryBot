@@ -1,31 +1,31 @@
-# 🎄 Tema: Natal (`natal`)
+# 🎄 Theme: Christmas (`natal`)
 
-Tema especial de **Natal (Dezembro)** para a ONU. Utiliza molduras duplas nevadas (`❄️ ═══ ... ═══ ❄️`), separador pontilhado vertical (`┇`) e paleta clássica natalina (vermelho, dourado, pinheiro e esmeralda).
+Special **Christmas (December)** theme for the ONU. Uses snowy double frames (`❄️ ═══ ... ═══ ❄️`), a dotted vertical separator (`┇`) and a classic Christmas palette (red, gold, pine and emerald).
 
-- **Arquivo de Automação**: [`theme.json`](./theme.json)
-- **Logo Oficial de Natal (Estática)**: [`./assets/icon.png`](./assets/icon.png)
-- **Logo Oficial de Natal (Animada GIF)**: [`./assets/icon.gif`](./assets/icon.gif)
-- **Ciclo de Duração (3 Semanas)**: `08/12` a `28/12` (1 semana antes + semana de Natal `25/12` + pós-Natal antes do Réveillon).
+- **Automation File**: [`theme.json`](./theme.json)
+- **Official Christmas Logo (Static)**: [`./assets/icon.png`](./assets/icon.png)
+- **Official Christmas Logo (Animated GIF)**: [`./assets/icon.gif`](./assets/icon.gif)
+- **Event Window**: Dec 25 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then `ano-novo` takes over on the next Monday. Run `bun run theme:schedule` for this year's dates.
 
 <p align="left">
-  <img src="./assets/icon.png" width="140" alt="Logo Natal ONU" />
-  <img src="./assets/icon.gif" width="140" alt="Logo Natal Animada ONU" />
+  <img src="./assets/icon.png" width="140" alt="ONU Christmas logo" />
+  <img src="./assets/icon.gif" width="140" alt="ONU Christmas animated logo" />
 </p>
 
 ---
 
-## 🏛️ Identidade do Servidor
+## 🏛️ Server Identity
 
-| Propriedade | Base ONU | Tema Natal |
+| Property | Base ONU | Christmas Theme |
 | :--- | :--- | :--- |
-| **Nome do Servidor** | `Organização das Nações Unidas` | `Organização das Nações Natalinas 🎄` |
-| **Moldura de Categoria** | `▬▬▬▬▬▬  Nome  ▬▬▬▬▬▬` | `❄️ ═══ Nome ═══ ❄️` |
-| **Separador de Canal** | `│` | `┇` |
-| **Separador de Cargos** | `-----------------` | `═══ ❄️ ═══` |
+| **Server Name** | `Organização das Nações Unidas` | `Organização das Nações Natalinas 🎄` |
+| **Category Frame** | `▬▬▬▬▬▬  Name  ▬▬▬▬▬▬` | `❄️ ═══ Name ═══ ❄️` |
+| **Channel Separator** | `│` | `┇` |
+| **Role Separator** | `-----------------` | `═══ ❄️ ═══` |
 
 ---
 
-## 📂 Estrutura de Categorias e Canais
+## 📂 Category & Channel Structure
 
 ```text
 Organização das Nações Natalinas 🎄
@@ -50,12 +50,12 @@ Organização das Nações Natalinas 🎄
 
 ---
 
-## 🛡️ Hierarquia Principal de Cargos (Paleta de Natal)
+## 🛡️ Main Role Hierarchy (Christmas Palette)
 
-| Escalão | Role ID | Nome Original | Nome no Natal | Cor Hex | Estilo da Cor |
+| Tier | Role ID | Original Name | Christmas Name | Hex Color | Color Style |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Tier 1** | `794044179029819392` | `Secretariado` | `🎅 Conselho do Bom Velhinho` | `#D62828` | 🔴 Vermelho Noel |
-| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `⭐ Guardiões da Estrela Guia` | `#F7B801` | 🟡 Dourado Estrela |
-| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🦌 Embaixadores do Polo Norte` | `#2A9D8F` | 🌲 Verde Pinheiro |
-| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🧝 Duendes da Assembleia` | `#52B788` | 🟢 Verde Azevinho |
-| **Separadores (x4)** | `900181759507968031` etc. | `-----------------` | `═══ ❄️ ═══` | `None` | Flocos de neve divisores |
+| **Tier 1** | `794044179029819392` | `Secretariado` | `🎅 Conselho do Bom Velhinho` | `#D62828` | 🔴 Santa red |
+| **Tier 2** | `845826535810269225` | `Corte Jurídica` | `⭐ Guardiões da Estrela Guia` | `#F7B801` | 🟡 Star gold |
+| **Tier 3** | `794044189042147340` | `Corpo Diplomático` | `🦌 Embaixadores do Polo Norte` | `#2A9D8F` | 🌲 Pine green |
+| **Tier 4** | `794044191951945778` | `Assembleia Geral` | `🧝 Duendes da Assembleia` | `#52B788` | 🟢 Holly green |
+| **Separators (x4)** | `900181759507968031` etc. | `-----------------` | `═══ ❄️ ═══` | `None` | Snowflake dividers |
