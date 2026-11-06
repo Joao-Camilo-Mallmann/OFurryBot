@@ -4,7 +4,7 @@ Special **São João / Festa Junina (June)** theme for the ONU. Uses rustic corn
 
 - **Automation File**: [`theme.json`](./theme.json)
 - **Official Festa Junina Logo**: [`./assets/icon.png`](./assets/icon.png)
-- **Event Window**: Jun 24 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
+- **Event Window**: Jun 24 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Dates are calculated automatically every day.
 
 <p align="left">
   <img src="./assets/icon.png" width="180" alt="ONU Festa Junina logo" />

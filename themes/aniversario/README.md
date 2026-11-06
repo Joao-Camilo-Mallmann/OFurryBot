@@ -4,7 +4,7 @@ Special **ONU Anniversary Gala (March 31 — founded on 2019-03-31)** theme. Use
 
 - **Automation File**: [`theme.json`](./theme.json)
 - **Official Anniversary Logo**: [`./assets/icon.png`](./assets/icon.png)
-- **Event Window**: Mar 31 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
+- **Event Window**: Mar 31 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Dates are calculated automatically every day.
 
 <p align="left">
   <img src="./assets/icon.png" width="180" alt="ONU Anniversary logo" />

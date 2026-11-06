@@ -5,7 +5,7 @@ Special **Christmas (December)** theme for the ONU. Uses snowy double frames (`�
 - **Automation File**: [`theme.json`](./theme.json)
 - **Official Christmas Logo (Static)**: [`./assets/icon.png`](./assets/icon.png)
 - **Official Christmas Logo (Animated GIF)**: [`./assets/icon.gif`](./assets/icon.gif)
-- **Event Window**: Dec 25 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then `ano-novo` takes over on the next Monday. Run `bun run theme:schedule` for this year's dates.
+- **Event Window**: Dec 25 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then `ano-novo` takes over on the next Monday. Dates are calculated automatically every day.
 
 <p align="left">
   <img src="./assets/icon.png" width="140" alt="ONU Christmas logo" />

@@ -4,7 +4,7 @@ Special **New Year's Eve / New Year (late December / January)** theme for the ON
 
 - **Automation File**: [`theme.json`](./theme.json)
 - **Official New Year Logo**: [`./assets/icon.png`](./assets/icon.png)
-- **Event Window**: Jan 1 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
+- **Event Window**: Jan 1 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Dates are calculated automatically every day.
 
 <p align="left">
   <img src="./assets/icon.png" width="180" alt="ONU New Year logo" />

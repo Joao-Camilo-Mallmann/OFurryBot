@@ -4,7 +4,7 @@ Special **Easter (March / April)** theme for the ONU, based exactly on the refer
 
 - **Automation File**: [`theme.json`](./theme.json)
 - **Official Easter Logo**: [`./assets/icon.png`](./assets/icon.png)
-- **Event Window**: Easter Sunday (date changes every year) — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
+- **Event Window**: Easter Sunday (date changes every year) — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Dates are calculated automatically every day.
 
 <p align="left">
   <img src="./assets/icon.png" width="180" alt="ONU Easter logo" />

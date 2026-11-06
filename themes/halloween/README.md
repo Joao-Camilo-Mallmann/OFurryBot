@@ -4,7 +4,7 @@ Special **Halloween (October)** theme for the ONU. Replaces the straight bars wi
 
 - **Automation File**: [`theme.json`](./theme.json)
 - **Official Halloween Logo**: [`./assets/icon.png`](./assets/icon.png)
-- **Event Window**: Oct 31 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Run `bun run theme:schedule` for this year's dates.
+- **Event Window**: Oct 31 — 1 warm-up week + the Mon–Sun week of the event + 4 days (Mon–Thu), then back to `base-onu` on Friday. Dates are calculated automatically every day.
 
 <p align="left">
   <img src="./assets/icon.png" width="180" alt="ONU Halloween logo" />

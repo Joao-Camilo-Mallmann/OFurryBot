@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "theme": "bun run scripts/apply-theme.ts",
-    "theme:dry": "bun run scripts/apply-theme.ts --dry-run",
-    "theme:list": "bun run scripts/apply-theme.ts --list",
-    "theme:schedule": "bun run scripts/apply-theme.ts --schedule",
-    "theme:auto": "bun run scripts/apply-theme.ts --auto",
-    "theme:auto:dry": "bun run scripts/apply-theme.ts --auto --dry-run"
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "typescript": "^7.0.2"
   }
 }
