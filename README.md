@@ -66,7 +66,7 @@ There is a single command and it takes no arguments. It reads today's date, pick
 bun run theme
 ```
 
-In production nobody runs it by hand: the [`Tema automático`](./.github/workflows/theme-auto.yml) GitHub Actions workflow runs it **every day at 03:00 (Brasília)**, so the server manages itself — it enters each event window, switches between overlapping events, and returns to `base-onu` on its own. The repository needs the `DISCORD_TOKEN` and `DISCORD_GUILD_ID` secrets set.
+In production nobody runs it by hand: the [`Tema automático`](./.github/workflows/theme-auto.yml) GitHub Actions workflow runs it **every day at 03:17 (Brasília)**, so the server manages itself — it enters each event window, switches between overlapping events, and returns to `base-onu` on its own. The repository needs the `DISCORD_TOKEN` and `DISCORD_GUILD_ID` secrets set.
 
 ---
 
@@ -78,3 +78,4 @@ In production nobody runs it by hand: the [`Tema automático`](./.github/workflo
 - [`scripts/lib/discord.ts`](./scripts/lib/discord.ts) — Discord REST client and a snapshot of the server's current state.
 - [`scripts/lib/types.ts`](./scripts/lib/types.ts) — Shared TypeScript types (theme config, schedule/event windows, Discord state).
 - [`.github/workflows/theme-auto.yml`](./.github/workflows/theme-auto.yml) — Daily scheduled workflow for automatic theme switching.
+- [`.github/workflows/keepalive.yml`](./.github/workflows/keepalive.yml) — Weekly keepalive check that pushes an empty commit after 45 days of inactivity so GitHub Actions does not pause scheduled workflows.
