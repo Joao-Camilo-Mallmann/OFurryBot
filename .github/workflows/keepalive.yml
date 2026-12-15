@@ -1,0 +1,52 @@
+name: Keepalive
+
+on:
+  schedule:
+    - cron: "23 4 * * 1" # Toda segunda-feira às 04:23 UTC = 01:23 em Brasília
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Forçar commit vazio mesmo com menos de 45 dias"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Criar commit vazio se inativo há 45+ dias
+        env:
+          INACTIVITY_THRESHOLD_DAYS: 45
+          FORCE_COMMIT: ${{ inputs.force == true }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          last_commit_ts="$(git log -1 --format=%ct)"
+          now_ts="$(date +%s)"
+          days_since=$(( (now_ts - last_commit_ts) / 86400 ))
+
+          echo "Último commit na branch ${DEFAULT_BRANCH} há ${days_since} dia(s) (limite: ${INACTIVITY_THRESHOLD_DAYS} dias)."
+
+          if [ "${FORCE_COMMIT}" != "true" ] && [ "${days_since}" -lt "${INACTIVITY_THRESHOLD_DAYS}" ]; then
+            echo "Repositório ativo recentemente; nenhum commit necessário."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keep scheduled workflows active [skip ci]"
+          git push origin "HEAD:${DEFAULT_BRANCH}"
+          echo "Commit de keepalive enviado para ${DEFAULT_BRANCH}."

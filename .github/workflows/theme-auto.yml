@@ -2,7 +2,7 @@ name: Tema automático
 
 on:
   schedule:
-    - cron: "0 6 * * *" # 06:00 UTC = 03:00 em Brasília
+    - cron: "17 6 * * *" # 06:17 UTC = 03:17 em Brasília
   workflow_dispatch:
 
 concurrency:
